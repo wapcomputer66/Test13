@@ -472,25 +472,25 @@ export default function ShareView() {
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[1000px] text-sm">
+                  <table className="w-full min-w-[1000px] text-sm bg-white rounded-lg overflow-hidden shadow-sm">
                     <thead>
-                      <tr className="border-b bg-gray-50">
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[100px]">रैयत</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[80px]">खेसरा</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[80px]">खाता</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[80px]">जमाबंदी</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[80px]">रकवा</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[100px]">उत्तर</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[100px]">दक्षिण</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[100px]">पूर्ब</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[100px]">पश्चिम</th>
-                        <th className="text-left p-3 font-semibold text-gray-700 min-w-[120px]">टिप्पणी</th>
+                      <tr className="border-b bg-gradient-to-r from-blue-50 to-indigo-50">
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[100px] border-r border-gray-200">रैयत</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[80px] border-r border-gray-200">खेसरा</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[80px] border-r border-gray-200">खाता</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[80px] border-r border-gray-200">जमाबंदी</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[80px] border-r border-gray-200">रकवा</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[100px] border-r border-gray-200">उत्तर</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[100px] border-r border-gray-200">दक्षिण</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[100px] border-r border-gray-200">पूर्ब</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[100px] border-r border-gray-200">पश्चिम</th>
+                        <th className="text-left p-4 font-semibold text-gray-700 min-w-[120px]">टिप्पणी</th>
                       </tr>
                     </thead>
                     <tbody>
                       {getFilteredRecords().map((record, index) => (
-                        <tr key={record.id} className={`border-b hover:bg-gray-50 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50/50'}`}>
-                          <td className="p-3">
+                        <tr key={record.id} className={`border-b transition-colors duration-200 ${index % 2 === 0 ? 'bg-white hover:bg-blue-50/50' : 'bg-gradient-to-r from-gray-50/50 to-blue-50/30 hover:bg-blue-50/70'}`}>
+                          <td className="p-4 border-r border-gray-100">
                             <div className="flex items-center space-x-3">
                               <div 
                                 className="w-4 h-4 rounded-full border-2 border-gray-300 shadow-sm"
@@ -504,15 +504,15 @@ export default function ShareView() {
                               </span>
                             </div>
                           </td>
-                          <td className="p-3 font-medium text-gray-900">{record.khesraNumber}</td>
-                          <td className="p-3 text-gray-700">{record.khataNumber || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.jamabandiNumber || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.rakwa || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.uttar || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.dakshin || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.purab || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.paschim || '-'}</td>
-                          <td className="p-3 text-gray-700">{record.remarks || '-'}</td>
+                          <td className="p-4 font-medium text-gray-900 border-r border-gray-100">{record.khesraNumber}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.khataNumber || '-'}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.jamabandiNumber || '-'}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.rakwa || '-'}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.uttar || '-'}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.dakshin || '-'}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.purab || '-'}</td>
+                          <td className="p-4 text-gray-700 border-r border-gray-100">{record.paschim || '-'}</td>
+                          <td className="p-4 text-gray-700">{record.remarks || '-'}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -582,74 +582,60 @@ export default function ShareView() {
                   </div>
                 </CardContent>
               </Card>
-              
-              <Card className="hover:shadow-lg transition-all duration-300 border-l-4 border-l-orange-500">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-medium text-gray-600">औसत रकवा</p>
-                      <p className="text-3xl font-bold text-gray-900 mt-2">
-                        {overviewData.statistics.totalRecords > 0 
-                          ? (overviewData.raiyats.reduce((acc, r) => acc + r.recordCount, 0) / overviewData.statistics.totalRecords).toFixed(2)
-                          : '0'
-                        }
-                      </p>
-                      <p className="text-xs text-gray-500 mt-1">एकड़ में</p>
-                    </div>
-                    <div className="bg-orange-100 p-3 rounded-full">
-                      <span className="text-2xl">📏</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
 
             {/* Payment Summary with Progress */}
-            <Card className="hover:shadow-lg transition-all duration-300">
-              <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 pb-6">
+            <Card className="hover:shadow-lg transition-all duration-300 bg-gradient-to-br from-white to-blue-50/30 border border-blue-100">
+              <CardHeader className="bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 pb-6 border-b border-blue-100">
                 <CardTitle className="text-2xl flex items-center space-x-3">
                   <span className="text-3xl">💰</span>
-                  <span>भुगतान विवरण</span>
+                  <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">भुगतान विवरण</span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                   {/* Payment Cards */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border border-blue-200">
+                    <div className="bg-gradient-to-br from-blue-100 via-blue-50 to-white p-6 rounded-xl border-2 border-blue-200 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
                       <div className="text-center">
-                        <p className="text-sm font-medium text-blue-600 mb-2">कुल राशि</p>
+                        <div className="text-2xl mb-2">💵</div>
+                        <p className="text-sm font-semibold text-blue-700 mb-2">कुल राशि</p>
                         <p className="text-2xl font-bold text-blue-900">₹{overviewData.paymentSummary.totalAmount.toLocaleString()}</p>
                       </div>
                     </div>
-                    <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border border-green-200">
+                    <div className="bg-gradient-to-br from-green-100 via-green-50 to-white p-6 rounded-xl border-2 border-green-200 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
                       <div className="text-center">
-                        <p className="text-sm font-medium text-green-600 mb-2">प्राप्त राशि</p>
+                        <div className="text-2xl mb-2">✅</div>
+                        <p className="text-sm font-semibold text-green-700 mb-2">प्राप्त राशि</p>
                         <p className="text-2xl font-bold text-green-900">₹{overviewData.paymentSummary.receivedAmount.toLocaleString()}</p>
                       </div>
                     </div>
-                    <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border border-orange-200">
+                    <div className="bg-gradient-to-br from-orange-100 via-orange-50 to-white p-6 rounded-xl border-2 border-orange-200 shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105">
                       <div className="text-center">
-                        <p className="text-sm font-medium text-orange-600 mb-2">बाकी राशि</p>
+                        <div className="text-2xl mb-2">⏳</div>
+                        <p className="text-sm font-semibold text-orange-700 mb-2">बाकी राशि</p>
                         <p className="text-2xl font-bold text-orange-900">₹{overviewData.paymentSummary.pendingAmount.toLocaleString()}</p>
                       </div>
                     </div>
                   </div>
                   
                   {/* Progress Bar */}
-                  <div className="space-y-4">
+                  <div className="space-y-4 bg-gradient-to-br from-gray-50 to-white p-6 rounded-xl border border-gray-200">
                     <div className="flex justify-between items-center">
-                      <span className="text-sm font-medium text-gray-700">भुगतान प्रगति</span>
-                      <span className="text-sm font-bold text-gray-900">
+                      <span className="text-sm font-semibold text-gray-700 flex items-center space-x-2">
+                        <span>📊</span>
+                        <span>भुगतान प्रगति</span>
+                      </span>
+                      <span className="text-lg font-bold text-transparent bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text">
                         {overviewData.paymentSummary.totalAmount > 0 
                           ? Math.round((overviewData.paymentSummary.receivedAmount / overviewData.paymentSummary.totalAmount) * 100)
                           : 0
                         }%
                       </span>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-6 overflow-hidden">
+                    <div className="w-full bg-gray-200 rounded-full h-8 overflow-hidden shadow-inner">
                       <div 
-                        className="bg-gradient-to-r from-green-400 to-green-600 h-6 rounded-full transition-all duration-500 flex items-center justify-center"
+                        className="bg-gradient-to-r from-blue-500 via-green-500 to-emerald-500 h-8 rounded-full transition-all duration-700 flex items-center justify-center shadow-lg"
                         style={{ 
                           width: `${overviewData.paymentSummary.totalAmount > 0 
                             ? (overviewData.paymentSummary.receivedAmount / overviewData.paymentSummary.totalAmount) * 100 
@@ -727,89 +713,9 @@ export default function ShareView() {
                       </div>
                     </div>
                   ))}
-                  
-                  {/* Summary Stats */}
-                  <div className="mt-6 p-4 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg border">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
-                      <div>
-                        <div className="text-lg font-bold text-gray-900">{overviewData.statistics.totalRecords}</div>
-                        <div className="text-xs text-gray-600">कुल रिकॉर्ड</div>
-                      </div>
-                      <div>
-                        <div className="text-lg font-bold text-gray-900">{overviewData.raiyats.length}</div>
-                        <div className="text-xs text-gray-600">कुल रैयत</div>
-                      </div>
-                      <div>
-                        <div className="text-lg font-bold text-gray-900">
-                          {Math.round(overviewData.statistics.totalRecords / overviewData.raiyats.length)}
-                        </div>
-                        <div className="text-xs text-gray-600">औसत प्रति रैयत</div>
-                      </div>
-                      <div>
-                        <div className="text-lg font-bold text-gray-900">
-                          {Math.max(...overviewData.raiyats.map(r => r.recordCount))}
-                        </div>
-                        <div className="text-xs text-gray-600">अधिकतम रिकॉर्ड</div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </CardContent>
             </Card>
-
-            {/* Additional Analytics Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <Card className="hover:shadow-lg transition-all duration-300 bg-white">
-                <CardHeader className="pb-4 bg-gradient-to-r from-green-50 to-emerald-50">
-                  <CardTitle className="text-lg flex items-center space-x-2">
-                    <div className="bg-green-500 text-white p-2 rounded-lg">
-                      <span>📈</span>
-                    </div>
-                    <span>प्रोजेक्ट स्वास्थ्य</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-4">
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
-                      <span className="text-sm text-gray-700">डेटा पूर्णता</span>
-                      <span className="font-bold text-green-700">100%</span>
-                    </div>
-                    <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
-                      <span className="text-sm text-gray-700">रिकॉर्ड गुणवत्ता</span>
-                      <span className="font-bold text-blue-700">उत्कृष्ट</span>
-                    </div>
-                    <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
-                      <span className="text-sm text-gray-700">अंतिम अपडेट</span>
-                      <span className="font-bold text-purple-700">आज</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="hover:shadow-lg transition-all duration-300 bg-white">
-                <CardHeader className="pb-4 bg-gradient-to-r from-orange-50 to-red-50">
-                  <CardTitle className="text-lg flex items-center space-x-2">
-                    <div className="bg-orange-500 text-white p-2 rounded-lg">
-                      <span>⚡</span>
-                    </div>
-                    <span>त्वरित कार्य</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-4">
-                  <div className="space-y-2">
-                    <Button className="w-full justify-start" variant="outline">
-                      📊 विस्तृत रिपोर्ट डाउनलोड करें
-                    </Button>
-                    <Button className="w-full justify-start" variant="outline">
-                      📧 ईमेल द्वारा भेजें
-                    </Button>
-                    <Button className="w-full justify-start" variant="outline">
-                      🖨️ प्रिंट करें
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
           </TabsContent>
         </Tabs>
       </div>
